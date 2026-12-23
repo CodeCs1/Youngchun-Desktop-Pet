@@ -1,0 +1,59 @@
+[gd_scene load_steps=9 format=3 uid="uid://d2w8h4rh1olrh"]
+
+[ext_resource type="Script" path="res://Scripts/Window.gd" id="1_orb1p"]
+[ext_resource type="SpineSkeletonDataResource" uid="uid://e1t3c8o1np23" path="res://Youngchun_res/YoungChunSkin2.tres" id="2_ytjro"]
+[ext_resource type="Shader" path="res://Shader/Youngchun.gdshader" id="3_klbjm"]
+[ext_resource type="Script" path="res://Scripts/YoungChun.gd" id="3_nwnd5"]
+[ext_resource type="Shader" path="res://Shader/Faceglow.gdshader" id="5_nd8fc"]
+[ext_resource type="Script" path="res://Scripts/Camera.gd" id="5_yj5vt"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wkafs"]
+shader = ExtResource("3_klbjm")
+shader_parameter/alpha_threshold = 0.1
+shader_parameter/enable_line = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7i2ek"]
+shader = ExtResource("5_nd8fc")
+shader_parameter/color = Color(0.94902, 0.772549, 0.721569, 1)
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_orb1p")
+
+[node name="YoungChun" type="SpineSprite" parent="."]
+skeleton_data_res = ExtResource("2_ytjro")
+normal_material = SubResource("ShaderMaterial_wkafs")
+preview_skin = "Normal"
+preview_animation = "Idle_1"
+preview_frame = false
+preview_time = 0.45
+script = ExtResource("3_nwnd5")
+
+[node name="Head" type="SpineBoneNode" parent="YoungChun"]
+unique_name_in_owner = true
+show_behind_parent = true
+position = Vector2(-2.00006, -202)
+bone_name = "Character_Pat"
+
+[node name="Cheek" type="SpineBoneNode" parent="YoungChun"]
+unique_name_in_owner = true
+show_behind_parent = true
+position = Vector2(-90, -132)
+bone_name = "Character_Ball_Move"
+
+[node name="Center" type="SpineBoneNode" parent="YoungChun"]
+show_behind_parent = true
+position = Vector2(-2.53526e-05, -112)
+bone_name = "Head"
+
+[node name="Camera2D" type="Camera2D" parent="YoungChun/Center" node_paths=PackedStringArray("spine_sprite")]
+show_behind_parent = true
+position_smoothing_enabled = true
+rotation_smoothing_enabled = true
+script = ExtResource("5_yj5vt")
+spine_sprite = NodePath("../..")
+
+[node name="FaceGlow" type="SpineSlotNode" parent="YoungChun"]
+show_behind_parent = true
+position = Vector2(-2.00007, -168)
+slot_name = "Faceglow"
+normal_material = SubResource("ShaderMaterial_7i2ek")
