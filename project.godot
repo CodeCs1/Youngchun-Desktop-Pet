@@ -12,11 +12,11 @@ config_version=5
 
 config/name="YoungChun Desktop Pet"
 run/main_scene="res://Youngchun.tscn"
-config/features=PackedStringArray("4.2", "Forward Plus")
+config/features=PackedStringArray("4.2", "C#", "Forward Plus")
 boot_splash/show_image=false
 boot_splash/fullsize=false
 boot_splash/use_filter=false
-config/icon="res://icon.svg"
+config/icon="res://app.png"
 
 [display]
 
@@ -24,9 +24,14 @@ window/size/viewport_width=200
 window/size/viewport_height=200
 window/size/resizable=false
 window/size/borderless=true
+window/size/always_on_top=true
 window/size/transparent=true
 window/subwindows/embed_subwindows=false
 window/per_pixel_transparency/allowed=true
+
+[dotnet]
+
+project/assembly_name="YoungChun Desktop Pet"
 
 [input]
 
