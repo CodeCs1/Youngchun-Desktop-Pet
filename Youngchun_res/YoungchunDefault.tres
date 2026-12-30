@@ -1,0 +1,9 @@
+[gd_resource type="SpineSkeletonDataResource" load_steps=3 format=3 uid="uid://cybc30lynaluc"]
+
+[ext_resource type="SpineAtlasResource" uid="uid://d15j4wjf2i7pr" path="res://model/Skin1/Youngchun.atlas" id="1_buw7p"]
+[ext_resource type="SpineSkeletonFileResource" uid="uid://s8qlkuht48qn" path="res://model/Skin1/Youngchun.skel" id="2_miih5"]
+
+[resource]
+atlas_res = ExtResource("1_buw7p")
+skeleton_file_res = ExtResource("2_miih5")
+default_mix = 0.3
